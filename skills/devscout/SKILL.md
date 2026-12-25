@@ -2,10 +2,12 @@
 name: devscout
 version: "1.0.0"
 description: >-
-  DevScout（技术斥候）：面向开发者的近30天最新技术教程、成熟解决方案、开源方案选型、技术分享与实战踩坑深度检索技能。
-  默认并行检索 B站（视频教程+技术专栏）、抖音（视频+图文教程）、掘金、V2EX、CSDN、思否（SegmentFault）、
-  GitHub（近期活跃仓库+Issue/PR）、Stack Overflow（含已采纳最佳答案）、Hacker News、Reddit、dev.to 与 Lobste.rs，
-  采用非线性时间衰减与高时间顺序权重（--time-weight）优先呈现最新实践与高收藏方案。
+  DevScout (技术斥候): Developer-focused AI agent skill for fresh tech tutorials, mature open-source
+  solutions, framework comparisons, and real-world pitfalls from the last 30 days across 12 CN &
+  global sources (Bilibili, Douyin, Juejin, V2EX, CSDN, SegmentFault, GitHub active repos +
+  Issues/PRs, Stack Overflow accepted answers, Hacker News, Reddit, dev.to, Lobste.rs) with
+  nonlinear recency-first ranking (--time-weight).
+  面向开发者的近30天最新技术教程、成熟解决方案、开源方案选型、技术分享与实战踩坑深度检索技能；
   当用户搜索最新技术教程、框架/SDK 新写法、成熟开源方案对比、报错排雷或社区技术讨论时激活。
 argument-hint: 'Godot 4.4 shader 教程 | Claude Code MCP 实战踩坑 | LangGraph vs CrewAI 成熟方案'
 allowed-tools: Bash, Read, Write, AskUserQuestion, WebSearch

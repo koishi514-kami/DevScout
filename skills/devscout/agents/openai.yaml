@@ -1,6 +1,6 @@
 interface:
   display_name: "DevScout (技术斥候)"
-  short_description: "DevScout（技术斥候）：面向开发者的近30天最新技术教程、成熟解决方案与实战踩坑检索引擎，覆盖 B站、抖音、掘金、V2EX、CSDN、思否、GitHub、Stack Overflow、HN、Reddit、dev.to 与 Lobste.rs，内置跨 Agent 可视化设置中心（settings / config）可自由开关默认渠道与条件凭据渠道。"
+  short_description: "Developer-focused AI agent skill for fresh tech tutorials, mature open-source solutions & pitfalls across 12 CN/global sources (Bilibili, Douyin, Juejin, V2EX, CSDN, SegmentFault, GitHub, Stack Overflow, HN, Lobste.rs, Reddit, dev.to) with a built-in visual settings console. 面向开发者的近30天中英全网技术教程、成熟方案与实战踩坑检索引擎。"
   default_prompt: "检索该技术主题近30天的最新实战教程、成熟开源方案与社区踩坑经验（覆盖 B站、抖音、掘金、V2EX、GitHub、Stack Overflow、HN、Reddit 等），优先按最新时间顺序与高收藏/已采纳答案整理成中文技术简报。"
   brand_color: "#2563EB"
 

@@ -1,169 +1,165 @@
 <div align="center">
 
-# DevScout（技术斥候）
+# DevScout
 
-**简体中文** | [English](README.en.md)
+**A developer-focused AI Agent research skill that scouts fresh tech tutorials, mature open-source solutions, and real-world engineering pitfalls across 12 CN & global sources.**
+
+**English** | [简体中文](README.zh-CN.md)
 
 [![Python 3.12+](https://img.shields.io/badge/Python-3.12%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
-[![Zero Dependencies](https://img.shields.io/badge/Dependencies-Zero%20pip%20deps-15803D)](#环境要求)
+[![Zero Dependencies](https://img.shields.io/badge/Dependencies-Zero%20pip%20deps-15803D)](#requirements)
 [![License: MIT](https://img.shields.io/badge/License-MIT-2563EB)](LICENSE)
-[![Agent Skills](https://img.shields.io/badge/Agent%20Skills-Claude%20%7C%20Antigravity%20%7C%20Codex%20%7C%20Cursor%20%7C%20Gemini-6F42C1)](#安装教程)
+[![Agent Skills](https://img.shields.io/badge/Agent%20Skills-Claude%20%7C%20Antigravity%20%7C%20Codex%20%7C%20Cursor%20%7C%20Gemini-6F42C1)](#installation)
 
 </div>
 
-**面向开发者的 AI Agent 技术调研技能** —— 替你在全网中英文社区先遣探路，优先呈现**近 30 天最新技术教程、成熟开源方案、版本避坑与一线实战经验**。
-
-> **免 API Key 开箱即用 · 零第三方 Python 依赖 · 12 大海内外高信噪比技术渠道并发 · 非线性时间衰减排序 · 内置跨 Agent 可视化设置中心**
+> **Zero API Keys Required · Zero Third-Party Python Dependencies · 12 High-Signal CN & Global Dev Sources · Nonlinear Recency-First Ranking · Built-In Cross-Agent Visual Settings Console**
 >
-> 开发者：**[koishi514-kami](https://github.com/koishi514-kami) & Antigravity** · MIT License
+> **Developers**: **[koishi514-kami](https://github.com/koishi514-kami) & Antigravity** · MIT License
 
 ---
 
-## 为什么做 DevScout？
+## Why DevScout?
 
-普通联网搜索容易被过时营销号、搬运水文和半年以上的旧版 SDK 教程淹没，难以快速分辨哪些开源方案还在活跃维护、哪些踩坑经验针对最新版本。
+Generic web searches often bury fresh solutions under SEO spam, copy-pasted articles, and outdated SDK tutorials from months or years ago, making it hard to tell which open-source projects are actively maintained and which workarounds apply to the latest release.
 
-**DevScout 针对程序员日常研发痛点打造了五大核心能力：**
+**DevScout is engineered around five core developer research needs:**
 
-1. **开箱即用 12 大中英文技术与教程渠道（免 Key · 零依赖）**：
-   - 默认剥离预测市场等非研发噪音源，仅需 Python 3.12+ 标准库即可并发抓取海内外核心技术社区与视频教程平台。
-2. **深度强化国内 B站（`bilibili`）与抖音（`douyin`）实战教程渠道**：
-   - **B站**：自动获取并缓存匿名 `buvid3/buvid4` 指纹绕开 `HTTP 412` 拦截；并发检索**最新（`pubdate`）+ 综合高赞（`totalrank`）视频教程**与 **B站技术专栏（`bilibili.com/read/cv...`）**，提取播放、点赞、弹幕、**收藏数（`favorites`）**与热评。
-   - **抖音**：同时支持视频（`/video/`）与**图文教程（`/note/`）**、短链（`v.douyin.com`）和重定向链接单跳安全解析；通过 **19 位雪花 `aweme_id >> 32` 反解精确 UTC 发布时间**过滤陈旧内容；免登录水合完整文案、话题标签、创作者与**收藏数（`saves`）**；支持 `--douyin-urls` 与宿主搜索无缝联动。
-3. **补齐海内外权威技术问答、活跃开源仓库与工程社区**：
-   - **海外**：`stackoverflow`（最新 + 近期更新 + 高票双路，自动标注 `[✓ 已采纳最佳答案]` 并采样高票回答正文）、`github`（新增**近期持续推送的活跃开源仓库 `search/repositories`** + Issues/PRs）、`lobsters`、`hackernews`（热度 + `search_by_date` 最新双路）、`reddit`、`devto`。
-   - **国内**：`juejin`（稀土掘金）、`v2ex`（SOV2EX 最新 + 权重双路）、`csdn`（最新 + 综合双路，清洗规范链接并降权残缺 VIP 截断帖）、`segmentfault`（思否文章与问答）。
-   - **中英双语智能分流**：中文技术查询自动分流国内渠道，并提取英文技术栈关键词并发检索英文一手社区。
-4. **非线性时间衰减 + `--time-weight` 时间顺序高权重 + 成熟方案加分**：
-   - 引入 `tech_recency_score` 非线性衰减曲线（0~3 天 `100→93` 分，4~7 天 `90→82` 分，8~14 天 `79→62` 分，15~29 天快速衰减），在相关性达标前提下将默认时间权重提升至 **`25%`（`latest`）**，支持 `strict`（`35%`）到 `evergreen`（`8%`）五档可调；同时为**已采纳最佳答案、活跃开源仓库与高收藏教程**提供成熟度加成。
-5. **内置跨 Agent 可视化设置中心（Web UI & 原生侧栏 & 无头 CLI）**：
-   - 无需手改 `.env`，一条命令打开本地可视化设置页（仅监听 `127.0.0.1` + 会话令牌保护），支持开关 12 核默认渠道、一键配置可选条件渠道（X / YouTube / Perplexity / TikTok / 小红书等）、应用场景预设与诊断自检；Antigravity 用户还支持插件页原生侧栏视图。
-
----
-
-## 安装教程
-
-参考主流 Agent Skills 仓库规范，按你使用的 AI 编程工具任选一种方式即可完成安装。
-
-### 环境要求
-
-- **Python 3.12+**（Windows / macOS / Linux 均支持，无需 `pip install` 任何第三方包）
-- 如使用 `npx skills` 一键安装，需本机已安装 Node.js（含 `npx`）
+1. **12 High-Signal CN & Global Tech Sources Out of the Box (Keyless & Zero Deps)**
+   - Runs purely on the **Python 3.12+ standard library** (`pip install` not needed) with non-engineering noise stripped by default.
+2. **Deep Coverage of Chinese Video & Article Tutorials (`bilibili` & `douyin`)**
+   - **Bilibili**: Automatically fetches and caches anonymous `buvid3/buvid4` fingerprints to avoid `HTTP 412` blocks; concurrently queries **latest (`pubdate`) + top-ranked (`totalrank`) video tutorials** and **Bilibili tech articles (`bilibili.com/read/cv...`)**, extracting views, likes, danmaku, **favorites (`favorites`)**, and top comments.
+   - **Douyin**: Supports both videos (`/video/`) and **photo/text tutorials (`/note/`)**, short links (`v.douyin.com`), and safe single-hop redirect resolution; decodes exact UTC publish timestamps from the **19-digit Snowflake `aweme_id >> 32`** to filter stale posts; hydrates captions, hashtags, creators, likes, and **saves (`saves`)** without login; integrates seamlessly with host web search via `--douyin-urls`.
+3. **Authoritative Global Q&A, Active Open-Source Repos & Engineering Communities**
+   - **Global**: `stackoverflow` (latest + recently active + top-voted with `[✓ Accepted Mature Answer]` badges and top answer snippets), `github` (**recently pushed active open-source repositories via `search/repositories`** + real Issues/PRs), `lobsters`, `hackernews` (popularity + `search_by_date` dual merge), `reddit`, and `devto`.
+   - **Chinese Ecosystem**: `juejin`, `v2ex` (SOV2EX `created` + `sumup` dual pass), `csdn` (`s=new` + relevance dual pass with canonical URL cleanup and VIP paywall stub downranking), and `segmentfault` (articles & Q&A).
+   - **Bilingual Query Routing**: Automatically routes Chinese queries to domestic tutorial sources while extracting English technical keywords to concurrently query global primary sources.
+4. **Nonlinear Recency Decay, `--time-weight` Ranking & Mature-Solution Bonuses**
+   - Uses a nonlinear `tech_recency_score` curve (days 0–3: `100→93`, days 4–7: `90→82`, days 8–14: `79→62`, days 15–29: rapid decay), raising default recency weight to **`25%` (`latest`)** once topical relevance passes threshold — tunable across 5 presets from `strict` (`35%`) to `evergreen` (`8%`), plus bonuses for **accepted Stack Overflow answers, active GitHub repos, and heavily bookmarked tutorials**.
+5. **Built-In Cross-Agent Visual Settings Console (Web UI, Native Sidecar & Headless CLI)**
+   - No manual `.env` editing required. Launch a local token-protected settings console on `127.0.0.1` from any agent or terminal to toggle the 12 core channels, configure optional credential-gated channels (X / YouTube / Perplexity / TikTok / Xiaohongshu, etc.), apply presets, and run diagnostics. Antigravity users also get a native sidebar plugin panel.
 
 ---
 
-### 方式一：`npx skills` 通用一键安装（推荐）
+## Installation
 
-适用于 **Claude Code、Cursor、Codex、GitHub Copilot、Gemini CLI、Windsurf、Antigravity** 等所有支持 Agent Skills 规范的宿主：
+Follow standard Agent Skills conventions and choose the method matching your AI coding assistant.
+
+### Requirements
+
+- **Python 3.12+** (Windows / macOS / Linux; zero third-party `pip` packages required)
+- Node.js (`npx`) if installing via `npx skills`
+
+---
+
+### Option 1: Universal One-Liner via `npx skills` (Recommended)
+
+Works with **Claude Code, Cursor, Codex, GitHub Copilot, Gemini CLI, Windsurf, Antigravity**, and any Agent Skills-compatible host:
 
 ```bash
-# 全局安装（推荐，本机所有项目可用）
+# Install globally across all projects (recommended)
 npx skills add koishi514-kami/DevScout -g
 
-# 或仅安装到当前项目
+# Or install into the current project only
 npx skills add koishi514-kami/DevScout
 
-# 指定安装到特定宿主（示例：claude-code / cursor / codex）
+# Target a specific host (e.g. claude-code, cursor, codex)
 npx skills add koishi514-kami/DevScout --skill devscout --agent claude-code
 ```
 
-常用维护命令：
+Maintenance commands:
 ```bash
-npx skills list      # 查看已安装技能
-npx skills update    # 更新到最新版本
+npx skills list      # List installed skills
+npx skills update    # Update to the latest version
 ```
 
 ---
 
-### 方式二：Claude Code 插件市场安装
+### Option 2: Claude Code Plugin Marketplace
 
-在 **Claude Code** 对话框中直接输入：
+Run directly inside **Claude Code**:
 
 ```text
 /plugin marketplace add koishi514-kami/DevScout
 /plugin install devscout
 ```
 
-安装完成后即可直接使用 `/devscout <你的技术主题>` 唤起。
+Then invoke it anytime with `/devscout <your technical topic>`.
 
 ---
 
-### 方式三：Antigravity（含原生侧栏可视化设置面板）
+### Option 3: Antigravity (with Native Settings Sidecar Panel)
 
-克隆仓库并运行内置跨平台安装脚本，除了挂载技能外，还会一并注册 **Antigravity 插件与「DevScout 设置」原生辅助面板**：
+Clone the repository and run the cross-platform installer script to register both the skill and the **Antigravity plugin + native "DevScout 设置" auxiliary panel**:
 
 ```bash
 git clone https://github.com/koishi514-kami/DevScout.git
 cd DevScout
 
-# 仅安装 Antigravity 插件（含原生设置侧栏）
+# Install Antigravity plugin (includes native visual settings sidecar)
 python scripts/install_plugin.py --antigravity
 
-# 或一次性同步到 Antigravity + Claude Code + Codex + Cursor + ~/.agents/skills
+# Or install/link across Antigravity + Claude Code + Codex + Cursor + ~/.agents/skills
 python scripts/install_plugin.py --all
 ```
 
-> 安装后可在 Antigravity 的 **Customizations → Plugins → DevScout** 中查看插件，或在右侧辅助面板直接打开「DevScout 设置」。
+> After installation, open **Customizations → Plugins → DevScout** or the right-hand auxiliary panel in Antigravity to manage channels and preferences visually.
 
 ---
 
-### 方式四：Codex / Cursor / Gemini CLI / 手动安装
+### Option 4: Codex / Cursor / Gemini CLI / Manual Setup
 
-- **使用内置脚本按需挂载（Windows 自动创建 Junction，macOS/Linux 自动创建软链接，`git pull` 即刻生效）**：
+- **Install selectively with the built-in linker script** (creates Windows junctions or POSIX symlinks so `git pull` updates live):
   ```bash
   git clone https://github.com/koishi514-kami/DevScout.git
   cd DevScout
 
-  python scripts/install_plugin.py --claude    # 挂载至 ~/.claude/skills/devscout
-  python scripts/install_plugin.py --codex     # 挂载至 ~/.codex/skills/devscout
-  python scripts/install_plugin.py --cursor    # 挂载至 ~/.cursor/skills/devscout
-  python scripts/install_plugin.py --agents    # 挂载至 ~/.agents/skills/devscout
+  python scripts/install_plugin.py --claude    # Link to ~/.claude/skills/devscout
+  python scripts/install_plugin.py --codex     # Link to ~/.codex/skills/devscout
+  python scripts/install_plugin.py --cursor    # Link to ~/.cursor/skills/devscout
+  python scripts/install_plugin.py --agents    # Link to ~/.agents/skills/devscout
   ```
-- **Gemini CLI 扩展安装**：
+- **Gemini CLI Extension**:
   ```bash
   gemini extensions install https://github.com/koishi514-kami/DevScout
   ```
-- **纯手动安装**：
-  将本仓库中的 `skills/devscout` 目录复制到你的 Agent 技能目录（如 `~/.agents/skills/devscout`、`~/.claude/skills/devscout` 或项目 `.agents/skills/devscout`）即可。
+- **Manual Install**:
+  Copy `skills/devscout` into your host's skills directory (e.g. `~/.agents/skills/devscout`, `~/.claude/skills/devscout`, or `<project>/.agents/skills/devscout`).
 
 ---
 
-## 快速上手
+## Quick Start
 
-### 1. 在 AI Agent 对话中使用
+### 1. In Your AI Agent Chat
 
-安装完成后，直接在对话框用自然语言或斜杠命令触发：
+Trigger explicitly via slash command or naturally in conversation:
 
 ```text
-/devscout Godot 4.4 shader 最新实战教程与踩坑
-/devscout LangGraph vs CrewAI 近30天成熟方案对比
-/devscout Claude Code MCP 开发避坑指南
+/devscout Godot 4.4 shader latest tutorials and pitfalls
+/devscout LangGraph vs CrewAI mature open-source solutions last 30 days
+/devscout Claude Code MCP production lessons learned
 /devscout settings
 ```
 
-或者直接自然语言提问（支持隐式触发）：
-- 「帮我查一下最近 30 天 Next.js 15 App Router 缓存踩坑和成熟方案」
-- 「打开 DevScout 设置面板，我想开启 Perplexity 和 YouTube 渠道」
+### 2. Direct CLI Execution
 
-### 2. 命令行直接运行验证
-
-**查看当前可用渠道诊断：**
+**Check available sources:**
 ```bash
 python3 skills/devscout/scripts/devscout.py --diagnose
 ```
 
-**Windows PowerShell 一键检索：**
-```powershell
-python skills\devscout\scripts\devscout.py "Claude Code MCP 教程" `
-  --register dev `
-  --time-weight latest `
-  --auto-resolve `
+**Run a developer research query (macOS / Linux):**
+```bash
+python3 skills/devscout/scripts/devscout.py "Claude Code MCP tutorial" \
+  --register dev \
+  --time-weight latest \
+  --auto-resolve \
   --emit=compact
 ```
 
-**结合抖音链接 + 极高时间权重检索近 14 天动态：**
+**Run with Douyin URLs + strict recency over the last 14 days (Windows PowerShell):**
 ```powershell
-python skills\devscout\scripts\devscout.py "LangGraph 实战教程" `
+python skills\devscout\scripts\devscout.py "LangGraph tutorial" `
   --days 14 `
   --time-weight strict `
   --register dev `
@@ -174,36 +170,36 @@ python skills\devscout\scripts\devscout.py "LangGraph 实战教程" `
 
 ---
 
-## 默认启用的 12 大技术渠道矩阵
+## Default 12-Channel Developer Matrix
 
-| 渠道 | 标识 / `--search` 别名 | 免 Key 可用 | 核心信号与检索能力 |
+| Channel | ID / `--search` Alias | Keyless | Signals & Capabilities |
 |---|---|:---:|---|
-| **Bilibili（B站）** | `bilibili` (`b站`, `bili`) | ✅ | 视频教程（最新 + 综合）+ 专栏技术文章 + 收藏数/热评 |
-| **抖音（Douyin）** | `douyin` (`抖音`) | ✅ | 视频 + 图文教程 + 雪花 ID 精确时间解码 + 免登录收藏/点赞水合 |
-| **稀土掘金** | `juejin` (`掘金`) | ✅ | 实战技术长文、源码解析、点赞/评论/收藏 |
-| **V2EX** | `v2ex` | ✅ | 最新（`created`）+ 权重（`sumup`）双路真实开发者排雷 |
-| **CSDN** | `csdn` | ✅ | 近 7/30 天最新 + 综合博客、规范 URL 清洗、VIP 残帖降权、收藏数 |
-| **思否 SegmentFault** | `segmentfault` (`sf`, `思否`) | ✅ | 中文技术专栏文章（`/a/`）与技术问答（`/q/`） |
-| **GitHub** | `github` (`gh`) | ✅（支持 `gh` 提额） | 近期活跃开源仓库（Stars + 近期 Push）+ 真实 Issues / PRs |
-| **Stack Overflow** | `stackoverflow` (`so`) | ✅ | 最新 + 近期活跃 + 高票问答、已采纳最佳答案标记与高票正文采样 |
-| **Hacker News** | `hackernews` (`hn`) | ✅ | Algolia 热度 + `search_by_date` 最新技术贴双路合并 + 顶层评论 |
-| **Lobste.rs** | `lobsters` (`lobste.rs`) | ✅ | 系统/语言/工程/游戏开发标签化资深工程师讨论 |
-| **Reddit** | `reddit` | ✅ | 全球垂直技术 Subreddit 讨论与高赞评论 |
-| **dev.to** | `devto` | ✅ | 海外开发者手把手实战教程与经验分享 |
+| **Bilibili** | `bilibili` (`b站`, `bili`) | ✅ | Latest + top video tutorials, tech articles, favorites & top comments |
+| **Douyin** | `douyin` (`抖音`) | ✅ | Video + photo/text tutorials, Snowflake ID timestamp decode, login-free saves/likes hydration |
+| **Juejin** | `juejin` (`掘金`) | ✅ | Practical Chinese engineering deep-dives, likes/comments/bookmarks |
+| **V2EX** | `v2ex` | ✅ | Latest (`created`) + relevance (`sumup`) real developer feedback & pitfalls |
+| **CSDN** | `csdn` | ✅ | Recent 7/30-day + top posts, canonical URL cleanup, VIP stub downranking, bookmarks |
+| **SegmentFault** | `segmentfault` (`sf`, `思否`) | ✅ | Chinese technical articles (`/a/`) & Q&A (`/q/`) |
+| **GitHub** | `github` (`gh`) | ✅ (`gh` boosts quota) | Recently pushed active open-source repos (Stars + push recency) + real Issues/PRs |
+| **Stack Overflow** | `stackoverflow` (`so`) | ✅ | Latest + active + top-voted Q&A, accepted-answer badges & top answer excerpts |
+| **Hacker News** | `hackernews` (`hn`) | ✅ | Algolia top + `search_by_date` dual merge + top comments |
+| **Lobste.rs** | `lobsters` (`lobste.rs`) | ✅ | Tag-mapped senior systems/language/gamedev discussions |
+| **Reddit** | `reddit` | ✅ | Technical subreddits & high-signal comments |
+| **dev.to** | `devto` | ✅ | Hands-on international developer tutorials & experience reports |
 
-> 需要拓展 **X (Twitter)、YouTube、Perplexity、TikTok、小红书、Exa、Serper、Brave** 等可选条件渠道？打开可视化设置中心一键开关即可。
+> Want optional credential-gated sources (**X/Twitter, YouTube, Perplexity, TikTok, Xiaohongshu, Exa, Serper, Brave**)? Toggle and configure them anytime in the Visual Settings Console.
 
 ---
 
-## 可视化设置中心与 `--time-weight` 排序档位
+## Visual Settings Console & `--time-weight` Presets
 
-所有偏好与脱敏 API 凭据统一存储在 `~/.config/devscout/.env`（`0600` 权限），跨 Agent 实时共享：
+All preferences and masked credentials live in `~/.config/devscout/.env` (`0600` permissions) and are shared across every installed agent:
 
 ```bash
-# 打开可视化 Web 设置页（自动后台启动并打开浏览器，不阻塞会话）
+# Launch the local Web Settings Console in your browser (detached, non-blocking)
 python3 skills/devscout/scripts/devscout.py settings
 
-# 远程 / SSH 无头环境纯命令行配置
+# Headless / SSH configuration commands
 python3 skills/devscout/scripts/devscout.py config show
 python3 skills/devscout/scripts/devscout.py config channels
 python3 skills/devscout/scripts/devscout.py config preset dev_fast
@@ -211,36 +207,32 @@ python3 skills/devscout/scripts/devscout.py config enable x,youtube,perplexity
 python3 skills/devscout/scripts/devscout.py config set DEVSCOUT_TIME_WEIGHT=strict DEVSCOUT_DEFAULT_DAYS=14
 ```
 
-### 时间顺序权重档位（`--time-weight`）
+### Recency Weight Presets (`--time-weight`)
 
-| 档位 | 时间权重 | 推荐搭配窗口 | 适用场景 |
+| Preset | Recency Weight | Suggested `--days` | Best For |
 |---|:---:|---|---|
-| `strict` | `35%` | `--days 7` / `14` | 刚发大版本的框架/SDK、AI 工具、破坏性更新排雷 |
-| `latest`（默认） | `25%` | `--days 30` | 日常最新技术教程、框架实践与成熟开源方案调研 |
-| `balanced` | `18%` | `--days 30~45` | 兼顾新鲜度与高赞沉淀的综合技术选型 |
-| `legacy` | `10%` | `--days 30` | 经典社区热度优先排序（低时间权重） |
-| `evergreen` | `8%` | `--days 60~90` | 底层算法、图形学、网络协议等经典长青主题 |
+| `strict` | `35%` | `--days 7` / `14` | Fast-moving AI/Agent tools, fresh major SDK releases, breaking-change troubleshooting |
+| `latest` (default) | `25%` | `--days 30` | Everyday fresh tutorials, framework patterns, and mature open-source discovery |
+| `balanced` | `18%` | `--days 30–45` | Architecture evaluation balancing recency with proven community adoption |
+| `legacy` | `10%` | `--days 30` | Classic community-popularity-first ranking |
+| `evergreen` | `8%` | `--days 60–90` | Algorithms, rendering math, networking fundamentals, and timeless engineering topics |
 
 ---
 
-## 核心模块与文档索引
+## Key Modules & Docs
 
-- `skills/devscout/SKILL.md` — DevScout 运行时技能定义、三步执行流与结构化技术简报规范
-- `skills/devscout/references/dev-research-runbook.md` — 选型横评（A vs B）、批量抖音链接、时间权重与诊断进阶手册
-- `CONFIGURATION.md` — 全量参数、环境变量与高级配置参考
-- `scripts/install_plugin.py` — Antigravity / Claude Code / Codex / Cursor / `~/.agents/skills` 一键安装脚本
-- `skills/devscout/scripts/settings_server.py` & `lib/settings_ui.py` / `settings_store.py` / `settings_cli.py` — 跨 Agent 可视化设置中心与无头配置 CLI
-- `skills/devscout/scripts/lib/bilibili.py` / `douyin.py` / `stackoverflow.py` / `csdn.py` / `segmentfault.py` / `lobsters.py` / `github.py` / `juejin.py` / `v2ex.py` — 开发者渠道抓取、时间解码与水合模块
-- `skills/devscout/scripts/lib/dates.py` / `signals.py` / `rerank.py` / `fusion.py` / `planner.py` — 非线性时间衰减、双语分流与成熟度加分引擎
-- `tests/test_dev_tech_upgrade.py` & `tests/test_settings_config.py` — 开发者渠道、时间衰减数学与可视化配置中心单元测试
+- `skills/devscout/SKILL.md` — Runtime skill specification, 3-step workflow, and structured briefing contract
+- `skills/devscout/references/dev-research-runbook.md` — A vs B comparison workflows, batch Douyin URLs, `--time-weight` tuning & diagnostics
+- `CONFIGURATION.md` — Complete CLI flags, environment variables, and advanced settings reference
+- `scripts/install_plugin.py` — One-click installer for Antigravity, Claude Code, Codex, Cursor, and `~/.agents/skills`
+- `skills/devscout/scripts/settings_server.py` & `lib/settings_ui.py` / `settings_store.py` / `settings_cli.py` — Cross-agent Visual Settings Console & headless config CLI
+- `skills/devscout/scripts/lib/bilibili.py` / `douyin.py` / `stackoverflow.py` / `csdn.py` / `segmentfault.py` / `lobsters.py` / `github.py` / `juejin.py` / `v2ex.py` — Developer channel fetchers, Snowflake decoder & hydrators
+- `skills/devscout/scripts/lib/dates.py` / `signals.py` / `rerank.py` / `fusion.py` / `planner.py` — Nonlinear recency decay, bilingual query routing & maturity scoring
+- `tests/test_dev_tech_upgrade.py` & `tests/test_settings_config.py` — Unit tests for developer channels, recency math & settings console
 
 ---
 
-## 开发者与致谢
+## Developers & License
 
-- **Developers**：[koishi514-kami](https://github.com/koishi514-kami) & **Antigravity**
-- **License & Acknowledgments**：本项目遵循 MIT License 开源发布，感谢开源社区与上游多源检索架构的贡献者们。
-
-## 许可证
-
-遵循 [MIT License](LICENSE)。
+- **Developers**: [koishi514-kami](https://github.com/koishi514-kami) & **Antigravity**
+- **License**: Released under the [MIT License](LICENSE). Thanks to the open-source multi-source research community.

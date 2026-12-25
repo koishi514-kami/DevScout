@@ -5,7 +5,7 @@
   ],
   "restart_policy": "always",
   "display_name": "DevScout 设置",
-  "description": "可视化配置 DevScout 搜索渠道、条件凭据（API Key / CLI / 本地服务）、时间顺序权重与默认检索策略。",
+  "description": "Visual settings console for DevScout search channels, conditional credentials (API Key / CLI / local services), recency weights, and retrieval presets. 可视化配置 DevScout 搜索渠道、条件凭据、时间顺序权重与默认检索策略。",
   "has_web_ui": true,
   "agent_permissions": {
     "allows_user_interactions": false

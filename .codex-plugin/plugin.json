@@ -27,7 +27,7 @@
   "skills": "./skills/",
   "interface": {
     "displayName": "DevScout",
-    "shortDescription": "技术斥候：近30天中英全网开发教程、成熟方案与实战排雷。",
+    "shortDescription": "Scout fresh developer tutorials, mature open-source solutions & real pitfalls across 12 CN/global sources. 技术斥候：近30天中英全网开发教程、成熟方案与实战排雷。",
     "longDescription": "DevScout is a developer-specialized research skill covering 12 CN & global tech sources (Bilibili, Douyin, Juejin, V2EX, CSDN, SegmentFault, GitHub, Stack Overflow, Hacker News, Lobste.rs, Reddit, dev.to) with recency-first ranking and a built-in visual settings console.",
     "developerName": "koishi514-kami & Antigravity",
     "category": "Development",
