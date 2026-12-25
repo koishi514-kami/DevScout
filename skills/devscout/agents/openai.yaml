@@ -1,7 +1,7 @@
 interface:
   display_name: "DevScout (技术斥候)"
-  short_description: "Developer-focused AI agent skill for fresh tech tutorials, mature open-source solutions & pitfalls across 12 CN/global sources (Bilibili, Douyin, Juejin, V2EX, CSDN, SegmentFault, GitHub, Stack Overflow, HN, Lobste.rs, Reddit, dev.to) with a built-in visual settings console. 面向开发者的近30天中英全网技术教程、成熟方案与实战踩坑检索引擎。"
-  default_prompt: "检索该技术主题近30天的最新实战教程、成熟开源方案与社区踩坑经验（覆盖 B站、抖音、掘金、V2EX、GitHub、Stack Overflow、HN、Reddit 等），优先按最新时间顺序与高收藏/已采纳答案整理成中文技术简报。"
+  short_description: "Recency-first developer research engine across 12 CN/global sources for complex features, large frameworks, hard blockers, repeated failed attempts, tech selection & fresh tutorials, plus a visual settings console. 面向复杂功能、大型框架、疑难点、多次未解破局、技术调研、选型与教程的中英全网近30天检索引擎。"
+  default_prompt: "按任务复杂度选择快/中/重档位，检索该技术主题近30天的成熟开源方案、最新实战教程、框架版本变化与社区踩坑经验（覆盖 GitHub、Stack Overflow、B站、抖音、掘金、V2EX、HN、Reddit 等），优先按最新时间顺序与已采纳答案/高收藏整理成可落地的中文技术结论。"
   brand_color: "#2563EB"
 
 policy:

@@ -1,7 +1,7 @@
 {
   "name": "devscout",
   "version": "1.0.0",
-  "description": "DevScout: Developer-focused AI agent skill for fresh tech tutorials, mature open-source solutions, and real-world pitfalls across 12 CN & global sources.",
+  "description": "DevScout: Recency-first developer research skill across 12 zero-key CN & global sources for complex features, large frameworks, hard blockers, repeated failures, tech selection & fresh tutorials.",
   "author": {
     "name": "koishi514-kami & Antigravity",
     "url": "https://github.com/koishi514-kami"
@@ -27,8 +27,8 @@
   "skills": "./skills/",
   "interface": {
     "displayName": "DevScout",
-    "shortDescription": "Scout fresh developer tutorials, mature open-source solutions & real pitfalls across 12 CN/global sources. 技术斥候：近30天中英全网开发教程、成熟方案与实战排雷。",
-    "longDescription": "DevScout is a developer-specialized research skill covering 12 CN & global tech sources (Bilibili, Douyin, Juejin, V2EX, CSDN, SegmentFault, GitHub, Stack Overflow, Hacker News, Lobste.rs, Reddit, dev.to) with recency-first ranking and a built-in visual settings console.",
+    "shortDescription": "Recency-first dev scout across 12 CN/global sources for complex features, large frameworks, hard blockers, tech selection & tutorials. 技术斥候：复杂功能、大型框架、疑难破局、选型与近30天教程检索。",
+    "longDescription": "DevScout is a developer-specialized research skill covering 12 CN & global tech sources (Bilibili, Douyin, Juejin, V2EX, CSDN, SegmentFault, GitHub, Stack Overflow, Hacker News, Lobste.rs, Reddit, dev.to) with recency-first ranking, quick/default/deep routing, and a built-in visual settings console.",
     "developerName": "koishi514-kami & Antigravity",
     "category": "Development",
     "capabilities": [
@@ -40,6 +40,7 @@
     "defaultPrompt": [
       "Claude Code MCP 教程与踩坑",
       "LangGraph vs CrewAI 成熟方案对比",
+      "多次未解决的疑难报错排雷与替代方案",
       "打开 DevScout 设置面板"
     ],
     "brandColor": "#2563EB",

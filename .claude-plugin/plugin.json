@@ -1,7 +1,7 @@
 {
   "name": "devscout",
   "version": "1.0.0",
-  "description": "DevScout: Developer-focused AI agent skill for fresh tech tutorials, mature open-source solutions, and real-world pitfalls across 12 CN & global sources (Bilibili, Douyin, Juejin, V2EX, CSDN, SegmentFault, GitHub, Stack Overflow, Hacker News, Lobste.rs, Reddit, dev.to).",
+  "description": "DevScout: Recency-first developer research skill across 12 zero-key CN & global sources for complex features, large frameworks, hard technical blockers, repeated failures, tech selection & fresh tutorials.",
   "author": {
     "name": "koishi514-kami & Antigravity",
     "url": "https://github.com/koishi514-kami"

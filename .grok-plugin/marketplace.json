@@ -8,7 +8,7 @@
   "plugins": [
     {
       "name": "devscout",
-      "description": "DevScout: Developer-focused AI agent skill for fresh tech tutorials, mature open-source solutions & pitfalls across 12 CN/global sources.",
+      "description": "DevScout: Recency-first developer research skill across 12 zero-key CN/global sources for complex features, large frameworks, hard blockers, repeated failures, tech selection & fresh tutorials.",
       "version": "1.0.0",
       "category": "development",
       "source": {

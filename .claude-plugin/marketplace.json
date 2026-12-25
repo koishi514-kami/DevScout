@@ -10,7 +10,7 @@
   "plugins": [
     {
       "name": "devscout",
-      "description": "DevScout: Developer-focused AI agent skill for fresh tech tutorials, mature open-source solutions & pitfalls across 12 CN/global sources — zero API keys, zero pip deps.",
+      "description": "DevScout: Recency-first developer research skill across 12 zero-key CN/global sources for complex features, large frameworks, hard blockers, tech selection & fresh tutorials.",
       "version": "1.0.0",
       "author": {
         "name": "koishi514-kami & Antigravity",

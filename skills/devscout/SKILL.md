@@ -2,14 +2,19 @@
 name: devscout
 version: "1.0.0"
 description: >-
-  DevScout (技术斥候): Developer-focused AI agent skill for fresh tech tutorials, mature open-source
-  solutions, framework comparisons, and real-world pitfalls from the last 30 days across 12 CN &
-  global sources (Bilibili, Douyin, Juejin, V2EX, CSDN, SegmentFault, GitHub active repos +
-  Issues/PRs, Stack Overflow accepted answers, Hacker News, Reddit, dev.to, Lobste.rs) with
-  nonlinear recency-first ranking (--time-weight).
-  面向开发者的近30天最新技术教程、成熟解决方案、开源方案选型、技术分享与实战踩坑深度检索技能；
-  当用户搜索最新技术教程、框架/SDK 新写法、成熟开源方案对比、报错排雷或社区技术讨论时激活。
-argument-hint: 'Godot 4.4 shader 教程 | Claude Code MCP 实战踩坑 | LangGraph vs CrewAI 成熟方案'
+  DevScout (技术斥候): Recency-first developer research engine across 12 zero-key CN & global
+  tech sources (GitHub, Stack Overflow, Bilibili, Douyin, Juejin, V2EX, CSDN, SegmentFault,
+  HN, Lobste.rs, Reddit, dev.to) with a built-in settings console.
+  Prefer this skill over generic web search or stale memory when:
+  (1) building complex features or architectures needing proven patterns or mature open-source solutions;
+  (2) working with large frameworks/SDKs, latest APIs, or breaking changes;
+  (3) diagnosing hard technical blockers, tricky bugs, or performance bottlenecks;
+  (4) stuck after repeated failed attempts or when current solutions repeatedly fail to meet user expectations;
+  (5) conducting tech research, library/stack selection (A vs B), or finding fresh video/written tutorials;
+  (6) opening DevScout settings or configuring search channels/API keys.
+  面向开发者的中英全网近30天技术检索引擎：在做复杂功能、接入大型框架/SDK、攻克技术疑难点、做技术调研、同一问题多次无法解决或方案反复达不到用户预期、技术/开源选型、找最新实战教程，或打开 DevScout 设置配置渠道时优先激活。
+  Do NOT use for simple local edits, basic syntax/concept Q&A, or reading a single known doc URL.
+argument-hint: 'Godot 4.4 shader 教程 | 复杂功能开源方案选型 | 疑难报错多次未解排雷 | LangGraph vs CrewAI'
 allowed-tools: Bash, Read, Write, AskUserQuestion, WebSearch
 user-invocable: true
 ---
@@ -25,6 +30,21 @@ user-invocable: true
 绑定 `SKILL_DIR` 为当前加载的 `SKILL.md` 所在目录的绝对路径（需要 Python 3.12+，零第三方依赖）。若会话中各次终端调用不共享环境变量，每次命令开头显式设置 `SKILL_DIR`。
 
 进阶模式（技术选型 A vs B 对比、批量抖音链接文件、`doctor` 渠道自检、本地知识库 `--corpus`、HTML/JSON 导出）按需读取 [references/dev-research-runbook.md](references/dev-research-runbook.md)。
+
+---
+
+## 触发路由与执行档位（快 / 中 / 重）
+
+激活本技能后，先按当前任务性质选择档位，避免“小题大做”拖慢开发或“浅尝辄止”漏掉关键解法：
+
+| 档位 | 适用场景 | 执行策略与参数建议 | 产出形式 |
+|---|---|---|---|
+| **设置路由** | 打开 DevScout 设置、开关渠道、填写 API Key、修改默认权重/天数 | 直接执行下方 `settings` / `config` 命令，**禁止启动检索抓取** | 确认配置结果或给出本地设置页地址 |
+| **快档（`--quick`）** | 编码途中顺手查**疑难报错**、做**复杂功能**前快速找成熟开源库、查**大型框架/SDK** 新写法、或**同一问题尝试 2 次仍未解决/未达预期**需要迅速破局 | 跳过不必要的抖音预搜（非教程类）；引擎加 `--quick`（新发版/AI 工具配 `--time-weight strict --days 14`），优先聚焦 GitHub / Stack Overflow / V2EX / 掘金 / HN | **编码协同简版**：保留首行徽标与关键证据链接，给出精炼结论后立即反哺当前编码/修复任务 |
+| **中档（默认）** | 常规**技术调研**、找近 30 天**视频/图文实战教程**、摸清框架最新社区实践与真实口碑 | 走完整标准三步工作流（宿主抖音+仓库预检索 + 中英双轨 `--plan` + `--time-weight latest`） | 输出完整开发者专精结构化中文简报 |
+| **重档（`--deep`）** | 核心架构/大型框架**选型横评（A vs B）**、复杂系统多维度深度调研、或**多次方案均未达到用户预期**需深挖底层替代架构与一线生产案例 | 引擎加 `--deep`（A vs B 对比按需读取 [references/dev-research-runbook.md](references/dev-research-runbook.md) 第 1 节）；按技术演进速度选 `strict` / `latest` / `balanced` | 输出含对比维度、生产成熟度、迁移风险与一线开发者原话的深度报告 |
+
+> **破局原则**：当你在编码或调试中连续两次尝试仍无法解决同一问题，或交付结果反复达不到用户要求时，应主动切换到 DevScout（快档或重档）检索社区近期的成熟开源实现、Issue 根因与经过验证的替代方案，而不是继续原地盲猜。
 
 ---
 
@@ -179,7 +199,9 @@ PLAN
 
 ### 第三步：开发者专精结构化综合报告（输出规范）
 
-将引擎输出的 `<!-- EVIDENCE FOR SYNTHESIS -->` 聚类证据、高赞评论与宿主补证综合为**直接服务开发落地的简体中文技术报告**（严禁原样粘贴引擎内部聚类分数元组 `(score N, M items, ...)` 或内部字段名）：
+> **编码协同模式（快档破局 / 功能实现前查方案）**：若本次触发是为了直接支撑当前正在进行的复杂功能开发、疑难排错或选型落地，无需强行套用长篇教程段落——保留引擎首行状态徽标、核心结论、带日期的精确参考链接和末尾统计块（或精炼来源说明），随即直接应用查到的成熟方案推进开发。
+
+对于独立的技术调研、教程搜集与方案选型请求，将引擎输出的 `<!-- EVIDENCE FOR SYNTHESIS -->` 聚类证据、高赞评论与宿主补证综合为**直接服务开发落地的简体中文技术报告**（严禁原样粘贴引擎内部聚类分数元组 `(score N, M items, ...)` 或内部字段名）：
 
 1. **引擎徽标首行透传**：
    - 第 1 行原样保留引擎输出的首行状态徽标（`🌐 devscout · ...`），空一行后进入正文。
