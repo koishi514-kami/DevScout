@@ -1,0 +1,68 @@
+name: DevScout CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Verify manifests, unit tests & CLI
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate JSON manifests & SKILL.md support paths
+        run: |
+          python - <<'PY'
+          import json, pathlib, sys
+          root = pathlib.Path(".")
+          manifests = [
+              "plugin.json",
+              "gemini-extension.json",
+              ".claude-plugin/plugin.json",
+              ".claude-plugin/marketplace.json",
+              ".claude-plugin/hooks.json",
+              ".codex-plugin/plugin.json",
+              ".grok-plugin/plugin.json",
+              ".grok-plugin/marketplace.json",
+              ".agents/plugins/marketplace.json",
+              "sidecars/settings/sidecar.json",
+          ]
+          for m in manifests:
+              json.loads((root / m).read_text(encoding="utf-8"))
+          print(f"Validated {len(manifests)} JSON manifests.")
+
+          sys.path.insert(0, "tests/hermes")
+          import test_skill_md_support_paths as h
+          h.test_skill_md_support_paths_are_files()
+          h.test_extractor_matches_hermes_on_directory_mentions()
+          print("Hermes SKILL.md support path checks passed.")
+          PY
+
+      - name: Run core DevScout unit tests (zero pip deps)
+        run: |
+          python -m unittest \
+            tests/test_dev_tech_upgrade.py \
+            tests/test_settings_config.py \
+            tests/test_diagnose_compat.py \
+            tests/test_dates.py \
+            tests/test_relevance.py \
+            tests/test_v2ex.py \
+            tests/test_github_topical_floor.py \
+            tests/test_source_log_visibility.py
+
+      - name: CLI smoke check
+        run: |
+          python skills/devscout/scripts/devscout.py --diagnose > /dev/null
+          python skills/devscout/scripts/devscout.py config show
