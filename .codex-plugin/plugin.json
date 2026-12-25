@@ -1,0 +1,49 @@
+{
+  "name": "devscout",
+  "version": "1.0.0",
+  "description": "DevScout: Developer-focused AI agent skill for fresh tech tutorials, mature open-source solutions, and real-world pitfalls across 12 CN & global sources.",
+  "author": {
+    "name": "koishi514-kami & Antigravity",
+    "url": "https://github.com/koishi514-kami"
+  },
+  "homepage": "https://github.com/koishi514-kami/DevScout",
+  "repository": "https://github.com/koishi514-kami/DevScout",
+  "license": "MIT",
+  "keywords": [
+    "devscout",
+    "developer-research",
+    "tech-tutorials",
+    "bilibili",
+    "douyin",
+    "juejin",
+    "v2ex",
+    "github",
+    "stackoverflow",
+    "hacker-news",
+    "lobsters",
+    "reddit",
+    "devto"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "DevScout",
+    "shortDescription": "技术斥候：近30天中英全网开发教程、成熟方案与实战排雷。",
+    "longDescription": "DevScout is a developer-specialized research skill covering 12 CN & global tech sources (Bilibili, Douyin, Juejin, V2EX, CSDN, SegmentFault, GitHub, Stack Overflow, Hacker News, Lobste.rs, Reddit, dev.to) with recency-first ranking and a built-in visual settings console.",
+    "developerName": "koishi514-kami & Antigravity",
+    "category": "Development",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://github.com/koishi514-kami/DevScout",
+    "defaultPrompt": [
+      "Claude Code MCP 教程与踩坑",
+      "LangGraph vs CrewAI 成熟方案对比",
+      "打开 DevScout 设置面板"
+    ],
+    "brandColor": "#2563EB",
+    "composerIcon": "./assets/icon.svg",
+    "logo": "./assets/icon.svg"
+  }
+}

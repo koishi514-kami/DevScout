@@ -1,0 +1,18 @@
+{
+  "name": "devscout",
+  "version": "1.0.0",
+  "description": "DevScout: Developer-focused AI agent skill for fresh tech tutorials, mature open-source solutions & pitfalls across 12 CN/global sources.",
+  "author": {
+    "name": "koishi514-kami & Antigravity",
+    "url": "https://github.com/koishi514-kami"
+  },
+  "homepage": "https://github.com/koishi514-kami/DevScout",
+  "repository": "https://github.com/koishi514-kami/DevScout",
+  "license": "MIT",
+  "keywords": [
+    "devscout",
+    "developer-research",
+    "tech-tutorials"
+  ],
+  "skills": "./skills/"
+}

@@ -1,0 +1,15 @@
+{
+  "name": "devscout",
+  "displayName": "DevScout",
+  "version": "1.0.0",
+  "description": "技术斥候（DevScout）：面向开发者的近30天中英全网技术教程、成熟方案与实战排雷检索引擎，零 API Key、零第三方依赖，内置可视化设置面板。",
+  "author": "koishi514-kami & Antigravity",
+  "homepage": "https://github.com/koishi514-kami/DevScout",
+  "repository": "https://github.com/koishi514-kami/DevScout",
+  "logo": "assets/icon.svg",
+  "suggestedPrompts": [
+    "打开 DevScout 设置面板配置搜索渠道和 API 凭据",
+    "检索 Godot 4.4 shader 近30天最新实战教程与踩坑",
+    "对比 LangGraph vs CrewAI 近30天开源方案与社区真实反馈"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "name": "DevScout",
+  "interface": {
+    "displayName": "DevScout"
+  },
+  "plugins": [
+    {
+      "name": "devscout",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/koishi514-kami/DevScout.git"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Development"
+    }
+  ]
+}

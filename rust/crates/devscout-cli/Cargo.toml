@@ -1,0 +1,22 @@
+[package]
+name = "devscout-cli"
+description = "Standalone native accelerator binary for devscout."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[[bin]]
+name = "devscout-core"
+path = "src/main.rs"
+doc = false
+
+[dependencies]
+anyhow.workspace = true
+devscout-core = { path = "../devscout-core" }
+serde.workspace = true
+serde_json.workspace = true
+
+[lints]
+workspace = true

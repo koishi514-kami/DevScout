@@ -1,0 +1,121 @@
+{
+  "name": "devscout",
+  "version": "1.0.0",
+  "description": "DevScout: Developer-focused AI agent skill for fresh tech tutorials, mature open-source solutions, and pitfalls across 12 CN & global sources.",
+  "settings": [
+    {
+      "name": "Extension Directory",
+      "description": "Extension installation directory (auto-set by Gemini CLI)",
+      "envVar": "GEMINI_EXTENSION_DIR",
+      "sensitive": false
+    },
+    {
+      "name": "ScrapeCreators API Key",
+      "description": "ScrapeCreators API Key for Reddit, TikTok, and Instagram search (required)",
+      "envVar": "SCRAPECREATORS_API_KEY",
+      "sensitive": true
+    },
+    {
+      "name": "OpenAI API Key",
+      "description": "OpenAI API Key - optional fallback for Reddit discovery",
+      "envVar": "OPENAI_API_KEY",
+      "sensitive": true
+    },
+    {
+      "name": "xAI API Key",
+      "description": "xAI API Key for X/Twitter search (optional)",
+      "envVar": "XAI_API_KEY",
+      "sensitive": true
+    },
+    {
+      "name": "OpenRouter API Key",
+      "description": "OpenRouter API Key (optional)",
+      "envVar": "OPENROUTER_API_KEY",
+      "sensitive": true
+    },
+    {
+      "name": "Parallel AI API Key",
+      "description": "Parallel AI API Key (optional)",
+      "envVar": "PARALLEL_API_KEY",
+      "sensitive": true
+    },
+    {
+      "name": "Brave Search API Key",
+      "description": "Brave Search API Key (optional)",
+      "envVar": "BRAVE_API_KEY",
+      "sensitive": true
+    },
+    {
+      "name": "Apify API Token",
+      "description": "Apify API Token (optional legacy)",
+      "envVar": "APIFY_API_TOKEN",
+      "sensitive": true
+    },
+    {
+      "name": "Twitter AUTH_TOKEN",
+      "description": "Twitter browser AUTH_TOKEN cookie for direct X search (optional)",
+      "envVar": "AUTH_TOKEN",
+      "sensitive": true
+    },
+    {
+      "name": "Twitter CT0",
+      "description": "Twitter browser CT0 cookie (optional, pair with AUTH_TOKEN)",
+      "envVar": "CT0",
+      "sensitive": true
+    },
+    {
+      "name": "GitHub Token",
+      "description": "Optional GitHub Personal Access Token for higher API rate limits",
+      "envVar": "GITHUB_TOKEN",
+      "sensitive": true
+    },
+    {
+      "name": "Perplexity API Key",
+      "description": "Optional Perplexity API Key for deep research",
+      "envVar": "PERPLEXITY_API_KEY",
+      "sensitive": true
+    },
+    {
+      "name": "Exa API Key",
+      "description": "Optional Exa Semantic Search API Key",
+      "envVar": "EXA_API_KEY",
+      "sensitive": true
+    },
+    {
+      "name": "Serper API Key",
+      "description": "Optional Serper Google Search API Key",
+      "envVar": "SERPER_API_KEY",
+      "sensitive": true
+    },
+    {
+      "name": "Default Time Weight",
+      "description": "Recency weight preset (strict, latest, balanced, legacy, evergreen, or 0.00..0.45)",
+      "envVar": "DEVSCOUT_TIME_WEIGHT",
+      "sensitive": false
+    },
+    {
+      "name": "Default Lookback Days",
+      "description": "Default research window in days (e.g. 14, 30, 60, 90)",
+      "envVar": "DEVSCOUT_DEFAULT_DAYS",
+      "sensitive": false
+    },
+    {
+      "name": "Default Search Depth",
+      "description": "Default retrieval depth (quick, default, deep)",
+      "envVar": "DEVSCOUT_DEFAULT_DEPTH",
+      "sensitive": false
+    },
+    {
+      "name": "Include Sources",
+      "description": "Comma-separated optional sources or comment flags to enable",
+      "envVar": "INCLUDE_SOURCES",
+      "sensitive": false
+    },
+    {
+      "name": "Exclude Sources",
+      "description": "Comma-separated sources to disable by default",
+      "envVar": "EXCLUDE_SOURCES",
+      "sensitive": false
+    }
+  ]
+}
