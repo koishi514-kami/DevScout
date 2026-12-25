@@ -1,31 +1,21 @@
+<div align="center">
+
 # DevScout（技术斥候）
+
+**简体中文** | [English](README.en.md)
 
 [![Python 3.12+](https://img.shields.io/badge/Python-3.12%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![Zero Dependencies](https://img.shields.io/badge/Dependencies-Zero%20pip%20deps-15803D)](#环境要求)
 [![License: MIT](https://img.shields.io/badge/License-MIT-2563EB)](LICENSE)
 [![Agent Skills](https://img.shields.io/badge/Agent%20Skills-Claude%20%7C%20Antigravity%20%7C%20Codex%20%7C%20Cursor%20%7C%20Gemini-6F42C1)](#安装教程)
 
+</div>
+
 **面向开发者的 AI Agent 技术调研技能** —— 替你在全网中英文社区先遣探路，优先呈现**近 30 天最新技术教程、成熟开源方案、版本避坑与一线实战经验**。
 
 > **免 API Key 开箱即用 · 零第三方 Python 依赖 · 12 大海内外高信噪比技术渠道并发 · 非线性时间衰减排序 · 内置跨 Agent 可视化设置中心**
 >
 > 开发者：**[koishi514-kami](https://github.com/koishi514-kami) & Antigravity** · MIT License
-
-<details>
-<summary><b>English Summary & Quick Install</b></summary>
-
-**DevScout** is a developer-focused AI agent skill that researches fresh tech tutorials, mature open-source solutions, and real-world engineering pitfalls across **12 CN & global sources** (Bilibili, Douyin, Juejin, V2EX, CSDN, SegmentFault, GitHub, Stack Overflow, Hacker News, Lobste.rs, Reddit, dev.to) — **zero API keys required, zero pip dependencies** (Python 3.12+ stdlib only), with nonlinear recency-first ranking (`--time-weight`) and a built-in visual Settings Console.
-
-```bash
-# Universal install (Cursor, Codex, Claude Code, Copilot, Gemini CLI, Antigravity, etc.)
-npx skills add koishi514-kami/DevScout -g
-
-# Or Claude Code Plugin Marketplace
-/plugin marketplace add koishi514-kami/DevScout
-/plugin install devscout
-```
-
-</details>
 
 ---
 
