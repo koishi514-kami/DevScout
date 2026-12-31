@@ -9352,6 +9352,7 @@ def _retrieve_stream_impl(
                 subquery.search_query,
                 from_date,
                 to_date,
+                ranking_query=subquery.ranking_query,
                 depth=depth,
                 token=token,
                 deadline=deadline,

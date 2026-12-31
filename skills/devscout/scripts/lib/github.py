@@ -583,6 +583,7 @@ def search_active_repositories(
     depth: str = "default",
     token: Optional[str] = None,
     *,
+    ranking_query: str = "",
     deadline: Optional[float] = None,
     stopped: Optional[Callable[[], bool]] = None,
 ) -> List[Dict[str, Any]]:
@@ -717,15 +718,48 @@ def search_active_repositories(
             },
         })
 
+    # A named component of a build plan may share no words with the raw
+    # request. Only protect one literal match, never a name inferred by
+    # stripping modifiers ("foo tutorial") or a mere description match.
+    requested = topic.strip().casefold()
+    exact = max(
+        (
+            repo for repo in parsed_repos
+            if repo["container"].casefold() == requested
+            or (
+                repo["metadata"]["is_mature_solution"]
+                and repo["container"].rsplit("/", 1)[-1].casefold() == requested
+            )
+        ),
+        key=lambda repo: repo["metadata"]["repo_stars"],
+        default=None,
+    )
+    if exact is not None:
+        exact["metadata"]["grounding_exempt"] = True
+
+    window = dates.window_days(from_date, to_date)
     parsed_repos.sort(
         key=lambda r: (
+            r is exact,
             0.45 * r["relevance"]
-            + 0.35 * (dates.recency_score(r["date"], max_days=30, reference_date=to_date) / 100.0)
+            + 0.35 * (dates.recency_score(r["date"], max_days=window, reference_date=to_date) / 100.0)
             + 0.20 * min(1.0, math.log1p(r["metadata"].get("repo_stars", 0)) / 10.0)
         ),
         reverse=True,
     )
     kept = parsed_repos[:cap]
+    # Preserve the best platform/use-case match before the adapter cap.
+    # The normal stream scorer only sees the survivors. Ties retain the
+    # existing order, and this slot gets no exemption from later scoring.
+    if ranking_query and len(parsed_repos) > cap and cap > int(exact is not None):
+        best_fit = max(
+            parsed_repos,
+            key=lambda repo: token_overlap_relevance(
+                ranking_query, f'{repo["title"]} {repo["snippet"]}',
+            ),
+        )
+        if best_fit not in kept:
+            kept[-1] = best_fit
     if kept:
         _log(f"Found {len(kept)} active open-source repositories pushed since {from_date}")
     return kept

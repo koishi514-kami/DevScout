@@ -2,17 +2,11 @@
 name: devscout
 version: "1.0.0"
 description: >-
-  DevScout (技术斥候): Recency-first developer research engine across 12 zero-key CN & global
-  tech sources (GitHub, Stack Overflow, Bilibili, Douyin, Juejin, V2EX, CSDN, SegmentFault,
-  HN, Lobste.rs, Reddit, dev.to) with a built-in settings console.
-  Prefer this skill over generic web search or stale memory when:
-  (1) building complex features or architectures needing proven patterns or mature open-source solutions;
-  (2) working with large frameworks/SDKs, latest APIs, or breaking changes;
-  (3) diagnosing hard technical blockers, tricky bugs, or performance bottlenecks;
-  (4) stuck after repeated failed attempts or when current solutions repeatedly fail to meet user expectations;
-  (5) conducting tech research, library/stack selection (A vs B), or finding fresh video/written tutorials;
-  (6) opening DevScout settings or configuring search channels/API keys.
-  面向开发者的中英全网近30天技术检索引擎：在做复杂功能、接入大型框架/SDK、攻克技术疑难点、做技术调研、同一问题多次无法解决或方案反复达不到用户预期、技术/开源选型、找最新实战教程，或打开 DevScout 设置配置渠道时优先激活。
+  DevScout (技术斥候) researches Chinese and global developer sources. Use it to turn a feature
+  request into a build plan combining mature open-source projects, compare stacks, verify
+  framework or SDK changes, investigate hard or recurring bugs, find recent tutorials,
+  or configure DevScout channels and keys.
+  开发复杂功能前搜成熟项目、整合可落地方案、技术选型、查框架与 SDK 新用法、排查疑难问题或多次未达预期的方案、找近期实战教程，以及配置 DevScout。
   Do NOT use for simple local edits, basic syntax/concept Q&A, or reading a single known doc URL.
 argument-hint: 'Godot 4.4 shader 教程 | 复杂功能开源方案选型 | 疑难报错多次未解排雷 | LangGraph vs CrewAI'
 allowed-tools: Bash, Read, Write, AskUserQuestion, WebSearch
@@ -92,6 +86,25 @@ user-invocable: true
 
 ## 标准三步执行工作流
 
+### 一句话需求 → 组合方案
+
+当用户描述想做出的效果、希望复用成熟项目或整合各家优点时，按以下方式执行三步流程。保留原始目标、约束和验收动作。除非用户要排错，否则 Issue 只用于核查风险。已给出的需求足够时直接检索，无需用户先报库名。
+
+**多项能力用默认档**，即便正在编码也一样。`--quick` 只执行第一条子查询，适用于单项摸底或补查。用 `how_to` 计划时每批最多 5 个子查询，优先覆盖关键模块，按需再查教程。限定渠道时显式传 `--search github` 或所需渠道的逗号列表，仅写 `sources` 可能自动补入默认渠道。检查执行日志中的标签和渠道状态，区分未执行、无匹配和渠道失败。
+
+1. **发现候选**。先查能否直接复用完整实现。需要组合时，按数据流拆分缺失能力，为每项分配一个有意义的 `label`。GitHub 的 `search_query` 用简短英文能力词，`ranking_query` 写平台和用途。中文教程另查。候选已知时可以直接按项目名查，区分“预先选定后核验”和“本次检索发现”。
+2. **核实候选**。逐项检查仓库主页、依赖清单和最小用例。确认维护者、运行平台、版本范围、许可证和关键接口。核对上游输出能否直接传给下游。仅展示类似效果的作品可供参考，有明确可复用接口的库才列为依赖。关键词命中和星数都不能证明兼容。
+   - **只补缺项**。只有 Issue、同名项目或衍生示例时，追溯示例实际导入的库，用精确项目名作 `search_query`，把用途留在 `ranking_query`。经典库在近期窗口缺席且用户没有限定日期时，可单独扩大 `--days` 并用 `--time-weight evergreen`，注明最近推送日期。权重本身不会扩展时间窗口。遇到限流或仍无证据时标出缺口。
+3. **给出一套接法**。用下方的组合方案格式代替通用长报告。若一个项目已覆盖需求，就说明为何无需再引入其他依赖。
+
+例如“让音乐重拍时粒子从一点炸开”，可分别搜 `audio onset detection` 和 `WebGL particles`。若已有音频分析候选，核验子查询可写成：
+
+```json
+{"label":"audio","search_query":"meyda","ranking_query":"Meyda JavaScript audio features","sources":["github"],"weight":1}
+```
+
+这是第二步 `subqueries` 的一个元素。区分音频特征提取、重拍判断和画面响应，说明需要自行实现的连接逻辑。用已知脉冲时间的测试音频测量首次可见响应与触发点的时间差。
+
 ### 第一步：宿主预检索（抖音教程链接发现 + 官方仓库定位）
 
 抖音主站对无头抓取存在反爬限制，但引擎内置了**重定向解析 + 雪花时间戳过滤 + 免登录详情水合器（Hydrator）**。当宿主具备联网搜索工具（如 `search_web` 或 `WebSearch`）时，在启动引擎前并行执行 1~2 次轻量预检索：
@@ -100,7 +113,7 @@ user-invocable: true
    - 使用宿主搜索工具限定域名 `douyin.com` 搜索：`<技术主题> 教程` 或 `<技术主题> 实战`（例如 `search_web(domain="douyin.com", query="Claude Code MCP 教程")`）。
    - 提取结果中的抖音链接（支持 `douyin.com/video/...`、`douyin.com/note/...`、`v.douyin.com/...` 以及 `vertexaisearch.cloud.google.com/grounding-api-redirect/...` 重定向链接），用英文逗号拼接后传给 `--douyin-urls "<url1>,<url2>,..."`（链接较多时可写入临时文本文件并传 `--douyin-urls "@文件路径"`）。
 2. **精确实体锚定（针对特定开源框架/工具）**：
-   - 若主题明确指向特定开源项目或社区，顺带确认其 GitHub 仓库（传 `--github-repo owner/repo`）或垂直 Subreddit（传 `--subreddits sub1,sub2`）。
+   - 确认 GitHub 维护者与仓库地址。仅在已有 GitHub Token 或 gh 登录且只查指定仓库时使用 `--github-repo owner/repo`，该模式会替代普通 GitHub 搜索。免登录或发现其他候选时，直接用包含 `github` 的子查询。特定社区可传 `--subreddits sub1,sub2`。
 3. **官方最新文档补证**：
    - 若涉及近期刚发版的 SDK / API，可用宿主搜索核对官方文档最新版本号，防止社区旧帖误导。
 
@@ -127,6 +140,8 @@ user-invocable: true
 
 ```powershell
 $SKILL_DIR = "<当前加载的 SKILL.md 所在目录的绝对路径>"
+$OutputEncoding = [System.Text.UTF8Encoding]::new($false)
+$env:PYTHONUTF8 = '1'
 @'
 {
   "intent": "how_to",
@@ -198,6 +213,12 @@ PLAN
 ---
 
 ### 第三步：开发者专精结构化综合报告（输出规范）
+
+**组合方案**：首行保留引擎徽标，末尾保留来源统计和覆盖缺口（仅透传实际输出）。中间直接回答以下问题：
+
+- **选什么**：一句话给出推荐组合。按能力列出所选仓库原始链接、证据日期、采用的具体能力和取舍，点明未核实的版本或许可条件。
+- **怎么接**：顺着输入 → 处理 → 输出说明模块间传递的数据、单位或接口，以及宿主需要补写的逻辑。标明关键冲突与可行替代。
+- **怎么验**：给出打通最小闭环的顺序、可观察的验收动作和失败判据。区分检索证据、推断与实际跑过的验证。仅请求方案时到此为止。用户也要求实现时，由宿主继续实现并报告实测结果。
 
 > **编码协同模式（快档破局 / 功能实现前查方案）**：若本次触发是为了直接支撑当前正在进行的复杂功能开发、疑难排错或选型落地，无需强行套用长篇教程段落——保留引擎首行状态徽标、核心结论、带日期的精确参考链接和末尾统计块（或精炼来源说明），随即直接应用查到的成熟方案推进开发。
 

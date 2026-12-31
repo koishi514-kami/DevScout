@@ -1437,6 +1437,7 @@ def _normalize_github(
                 "repo_counts_observed_on",
                 "is_active_repo",
                 "is_mature_solution",
+                "grounding_exempt",
                 "language",
                 "topics",
             ) if metadata.get(key)},

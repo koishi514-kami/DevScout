@@ -317,7 +317,8 @@ def build(
             "Format facts for a developer technical brief written from this output. User and host instructions come first.",
             "• Line 1 is the badge line, copied as printed (`🌐 devscout · ...`), then one blank line.",
             "• Lead with a concise verdict, active date window, and version/breaking-change warning if older patterns are deprecated.",
-            "• Organize evidence by developer utility: mature solutions & active GitHub repos / Stack Overflow `[✓ 已采纳]` answers, fresh Bilibili / Douyin / article tutorials (with dates and saves/favorites), and real-world pitfalls from developer comments.",
+            "• For a build plan, recommend one approach. Map each component to a verified project, explain data flow and missing glue, flag compatibility gaps, and give an acceptance test. Separate proposed steps from checks actually run.",
+            "• For general research, group relevant evidence by mature projects, accepted Stack Overflow answers, recent tutorials and developer pitfalls.",
             "• Cite exact `[YYYY-MM-DD]` dates and raw URLs for every claim; never fabricate URLs or declare a throttled/partial source empty.",
             "• Copy the fenced footer (```text ... ```) whole, fence included, at the end of the report.",
         ]

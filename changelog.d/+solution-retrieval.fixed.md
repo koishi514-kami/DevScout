@@ -1,0 +1,1 @@
+Named GitHub projects now survive local ranking more reliably when a feature request and its component queries use different languages. DevScout also guides the host through project selection, integration and verification.
